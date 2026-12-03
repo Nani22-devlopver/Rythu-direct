@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 node_modules/
 Server/.env
 server/.env
 client/.env
 dist/
+=======
+
+>>>>>>> 6013a6406934d85a48db52c44cea39d637176539
