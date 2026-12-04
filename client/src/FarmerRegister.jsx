@@ -41,13 +41,6 @@ function FarmerRegister({ onBack, onSuccess }) {
   }
 }
 
-    alert(data.message)
-    form.reset()
-
-  } catch (error) {
-    alert(error.message)
-  }
-}
 
   return (
     <div className="register-page">

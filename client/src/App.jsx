@@ -1,23 +1,30 @@
+
 import { useState } from 'react'
 import FarmerRegister from './FarmerRegister'
-import './App.css'
 import FarmerDashboard from './FarmerDashboard'
-function App() {
+import './App.css'
 
-   if (showDashboard) {
-  return <FarmerDashboard />
-} 
+function App() {
   const [showRegister, setShowRegister] = useState(false)
-const [showDashboard, setShowDashboard] = useState(false)
+  const [showDashboard, setShowDashboard] = useState(false)
+
+  if (showDashboard) {
+    return (
+      <FarmerDashboard
+        onLogout={() => setShowDashboard(false)}
+      />
+    )
+  }
+
   if (showRegister) {
     return (
-  <FarmerRegister
-  onBack={() => setShowRegister(false)}
-  onSuccess={() => {
-    setShowRegister(false)
-    setShowDashboard(true)
-  }}
-/>   
+      <FarmerRegister
+        onBack={() => setShowRegister(false)}
+        onSuccess={() => {
+          setShowRegister(false)
+          setShowDashboard(true)
+        }}
+      />
     )
   }
 

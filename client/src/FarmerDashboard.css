@@ -101,3 +101,48 @@
     font-size: 24px;
   }
 }
+.crop-form {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.crop-form h2 {
+  text-align: center;
+  color: #176b35;
+  margin-bottom: 20px;
+}
+
+.crop-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crop-form label {
+  font-weight: bold;
+}
+
+.crop-form input,
+.crop-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.crop-form button {
+  padding: 12px;
+  background: #176b35;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.crop-form button:hover {
+  background: #0e4d25;
+}

@@ -60,6 +60,37 @@ app.post('/register-farmer', async (req, res) => {
     res.status(500).json({ message: 'Registration Failed' })
   }
 })
+
+// CROP REGISTRATION API
+app.post('/register-crop', async (req, res) => {
+  try {
+    const {
+      crop_name,
+      quantity_kg,
+      crop_quality
+    } = req.body
+
+    const result = await pool.query(
+      `INSERT INTO crops
+      (crop_name, quantity_kg, crop_quality)
+      VALUES ($1, $2, $3)
+      RETURNING *`,
+      [crop_name, quantity_kg, crop_quality]
+    )
+
+    res.status(201).json({
+      message: 'Crop Registered Successfully!',
+      crop: result.rows[0]
+    })
+
+  } catch (error) {
+    console.error(error.message)
+    res.status(500).json({
+      message: 'Crop Registration Failed'
+    })
+  }
+})
+
 const PORT = process.env.PORT || 5000
 
 app.listen(PORT, () => {
